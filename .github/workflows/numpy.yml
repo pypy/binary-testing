@@ -48,9 +48,13 @@ jobs:
       run: |
         cd repo
         python -m pip install --upgrade pip
-        python -m pip install -v --group dev-cli --group test-c-extending
+        python -m pip install --log "${{ runner.temp }}/pip-debug.log" --group dev-cli --group test-c-extending
         # Use a newer cython
         # python -m pip install git+https://github.com/cython/cython.git
+    - name: Show pip log
+      if: failure() && steps.install.outcome == 'failure'
+      shell: bash
+      run: cat "${{ runner.temp }}/pip-debug.log" || true
 
     - name: Install NumPy (use Accelerate)
       if: matrix.os == 'macos-latest'
