@@ -48,7 +48,7 @@ jobs:
       run: |
         cd repo
         python -m pip install --upgrade pip
-        python -m pip install --group dev-cli --group test-extending
+        python -m pip install --group dev-cli --group test-c-extending
         # Use a newer cython
         # python -m pip install git+https://github.com/cython/cython.git
 
